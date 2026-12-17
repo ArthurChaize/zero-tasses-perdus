@@ -31,3 +31,10 @@ docker compose up --build
 ```
 
 L'application sera disponible sur http://localhost:8501.
+
+## Objectif pédagogique
+
+Ce projet est conçu pour apprendre l'intelligence artificielle prévisionnelle.
+Il utilise une base de données vectorielle ChromaDB et de l'embedding pour
+rechercher les journées historiques les plus similaires au contexte météo,
+aux animations et au jour de la semaine, puis enrichir les prévisions de ventes.
