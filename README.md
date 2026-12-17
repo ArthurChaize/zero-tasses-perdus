@@ -10,6 +10,8 @@ historique de 2024 à 2026. Elle affiche :
 - les jours forts surlignés en jaune ;
 - la moyenne des ventes pour chaque jour de la semaine ;
 - les prévisions avec température, pluie et animation ;
+- un plan de stock journalier du 17 au 24 décembre ;
+- une marge de sécurité réglable de 0 % à 30 % ;
 - un export CSV des prévisions.
 
 ### Lancer l'application

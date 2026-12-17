@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from forecast import load_data, make_forecast, weekday_averages
+from forecast import load_data, make_forecast, make_stock_plan, weekday_averages
 
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +45,19 @@ history, forecast, averages = get_results()
 
 st.title("☕ Zéro Tasses Perdus")
 st.caption("Prévisions du 17 au 24 décembre 2026")
+
+safety_margin_percent = st.slider(
+    "Marge de sécurité pour les stocks",
+    min_value=0,
+    max_value=30,
+    value=10,
+    step=5,
+    format="%d%%",
+)
+stock_plan = make_stock_plan(
+    forecast,
+    safety_margin=safety_margin_percent / 100,
+)
 
 total_forecast = int(forecast["prevision"].sum())
 strongest = forecast.loc[forecast["prevision"].idxmax()]
@@ -141,6 +154,26 @@ with left:
         use_container_width=True,
     )
 
+    st.subheader("Plan de stock journalier")
+    display_stock = stock_plan.copy()
+    display_stock["date"] = display_stock["date"].dt.strftime("%d/%m")
+    display_stock = display_stock.rename(
+        columns={
+            "date": "Date",
+            "jour": "Jour",
+            "prevision": "Ventes prévues",
+            "marge_securite": "Marge de sécurité",
+            "stock_recommande": "Stock recommandé",
+        }
+    )
+    st.dataframe(
+        display_stock[
+            ["Date", "Jour", "Ventes prévues", "Marge de sécurité", "Stock recommandé"]
+        ],
+        hide_index=True,
+        use_container_width=True,
+    )
+
 with right:
     st.subheader("Moyenne historique par jour")
     average_chart = go.Figure()
@@ -181,5 +214,12 @@ st.download_button(
     "Télécharger les prévisions CSV",
     forecast.to_csv(index=False).encode("utf-8"),
     file_name="previsions_17_24_decembre.csv",
+    mime="text/csv",
+)
+
+st.download_button(
+    "Télécharger le plan de stock CSV",
+    stock_plan.to_csv(index=False).encode("utf-8"),
+    file_name="plan_stock_17_24_decembre.csv",
     mime="text/csv",
 )

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from forecast import load_data, make_forecast, weekday_averages
+from forecast import load_data, make_forecast, make_stock_plan, weekday_averages
 
 
 ROOT = Path(__file__).resolve().parent
@@ -51,3 +51,19 @@ def test_weekday_average_order_and_values():
         "dimanche",
     ]
     assert (averages["moyenne"] >= 0).all()
+
+
+def test_stock_plan_applies_safety_margin():
+    history, future = load_data(
+        ROOT / "defi5_chocolats_ventes.csv",
+        ROOT / "defi5_a_prevoir.csv",
+    )
+    forecast = make_forecast(history, future)
+    stock = make_stock_plan(forecast, safety_margin=0.10)
+
+    assert len(stock) == len(forecast)
+    assert (
+        stock["stock_recommande"]
+        == stock["prevision"] + stock["marge_securite"]
+    ).all()
+    assert (stock["marge_securite"] >= 0).all()

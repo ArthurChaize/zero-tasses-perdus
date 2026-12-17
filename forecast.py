@@ -66,3 +66,16 @@ def weekday_averages(history: pd.DataFrame) -> pd.DataFrame:
         averages["jour"], categories=DAY_ORDER, ordered=True
     )
     return averages.sort_values("jour").reset_index(drop=True)
+
+
+def make_stock_plan(forecast: pd.DataFrame, safety_margin: float) -> pd.DataFrame:
+    plan = forecast.copy()
+    margin = max(0.0, safety_margin)
+    plan["marge_securite"] = (
+        plan["prevision"] * margin
+    ).round().astype(int)
+    plan["stock_recommande"] = (
+        plan["prevision"] + plan["marge_securite"]
+    ).astype(int)
+    plan["marge_percent"] = int(round(margin * 100))
+    return plan
