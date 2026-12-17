@@ -45,6 +45,7 @@ history, forecast, averages = get_results()
 
 st.title("☕ Zéro Tasses Perdus")
 st.caption("Prévisions du 17 au 24 décembre 2026")
+st.caption("Recherche vectorielle locale des journées similaires : ChromaDB")
 
 safety_margin_percent = st.slider(
     "Marge de sécurité pour les stocks",

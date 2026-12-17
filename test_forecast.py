@@ -2,7 +2,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from forecast import load_data, make_forecast, make_stock_plan, weekday_averages
+from forecast import (
+    add_vector_context,
+    load_data,
+    make_forecast,
+    make_stock_plan,
+    weekday_averages,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -67,3 +73,15 @@ def test_stock_plan_applies_safety_margin():
         == stock["prevision"] + stock["marge_securite"]
     ).all()
     assert (stock["marge_securite"] >= 0).all()
+
+
+def test_vector_context_returns_neighbor_sales_average():
+    history, future = load_data(
+        ROOT / "defi5_chocolats_ventes.csv",
+        ROOT / "defi5_a_prevoir.csv",
+    )
+    contextual = add_vector_context(future, history, exclude_self=False)
+
+    assert len(contextual) == len(future)
+    assert "ventes_voisines" in contextual.columns
+    assert (contextual["ventes_voisines"] >= 0).all()

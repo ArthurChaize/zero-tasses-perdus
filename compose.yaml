@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - chromadb-data:/app/.chroma
+    restart: unless-stopped
+
+volumes:
+  chromadb-data:

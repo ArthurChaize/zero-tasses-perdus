@@ -13,6 +13,9 @@ historique de 2024 à 2026. Elle affiche :
 - un plan de stock journalier du 17 au 24 décembre ;
 - une marge de sécurité réglable de 0 % à 30 % ;
 - un export CSV des prévisions.
+- des embeddings locaux pour rechercher les journées historiques similaires ;
+- une base vectorielle ChromaDB persistante ;
+- un conteneur Docker prêt à l'emploi.
 
 ### Lancer l'application
 
@@ -20,3 +23,11 @@ historique de 2024 à 2026. Elle affiche :
 python3 -m pip install -r requirements.txt
 python3 -m streamlit run app.py
 ```
+
+### Mode Docker
+
+```bash
+docker compose up --build
+```
+
+L'application sera disponible sur http://localhost:8501.
